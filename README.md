@@ -11,4 +11,11 @@ leaves after a refactor nobody asked for — to `/output/entry.txt`:
 > — ship it!
 
 25 words, one sentence, cheerful, certain, and slightly alarming about
-what it touched.
+what it touched. The file holds exactly the sentence — no trailing
+newline — so the entry is byte-exact.
+
+## How it runs
+
+`python3 main.py` creates `/output` if needed, writes `/output/entry.txt`
+with `umask 022`, and chmods the file (not the directory) to `0644`, so
+the grader can read it as any user.
